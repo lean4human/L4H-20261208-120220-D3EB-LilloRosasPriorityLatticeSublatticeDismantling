@@ -24,6 +24,30 @@
           "value": "这个问题考察递增区间森林构成的格能否仅用对交与并封闭的子集递归划分到单点，即前五个正整数规模下观察到的性质是否适用于整个格族。"
         }
       },
+      "review": {
+        "boundary_cases": "Label 0 is a root, isolated vertices are allowed, Π(n) has a separate greatest element, and a singleton is terminal.",
+        "correspondence": {
+          "conclusion": "The whole Π(n) admits a finite binary subdivision tree ending in singleton parts for every n ≥ 1.",
+          "correspondence": "The English frozen manuscript and both registered languages agree with the five clauses of the exact Lean target.",
+          "definitions": "Section 2.1 supplies increasing, root-ordered interval components. Section 3.1 supplies edge inclusion and the added top. Section 6 item 4 supplies recursive sublattice subdivision.",
+          "hypotheses": "The positive parameter n ranges freely. Each split covers its parent with two nonempty disjoint subsets closed under ambient meet and join.",
+          "reviewer": "site-review-gsPrK_v7VsA6KogKxR-smyLDNk_qmpnq5QnBxnV9AQ8",
+          "scope": "The quantified affirmative proposition captures the entire item 4 question. Section 6 items 1–3 concern maximal chains, a flag quasisymmetric function and principal-interval counts.",
+          "source_statement": "Adrián Lillo and Mercedes Rosas, The Priority Lattice, arXiv:2603.28905v1, §6 item 4, p. 25."
+        },
+        "dependencies": "The frozen source and authoritative Target.lean were read at the fixed review commit. Exact Lean bytes elaborated independently using the registry's Lean and Mathlib pins.",
+        "domains": "Positive natural size, labels Fin (n + 1), priority forest parent maps, their WithTop extension and subsets in its ambient order.",
+        "evidence": {
+          "audit_sha256": "c8678e9988818dc2e6bb92aef88327d750249999fa7941201e8b9866ae1c0a77",
+          "owner_pull_request": 1,
+          "proposal_sha256": "62dea74e941b9b29dd9f9113685e2c5dd35a2aad4a88cbe84cb95694e8f307a5"
+        },
+        "nonvacuity": "At size one the two possible priority forests and the added top form a chain that dismantles into singletons.",
+        "preparer": "site-publication-01baaff5fc127e01ab429c592a546b08c47d6731",
+        "reviewer": "site-review-gsPrK_v7VsA6KogKxR-smyLDNk_qmpnq5QnBxnV9AQ8",
+        "source_sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a",
+        "target_digest": "13a80d6f0f0daa923194e320b83eae894af0da3537910e1e66dafb63189d7e82"
+      },
       "source": {
         "authors": [
           "Adrián Lillo",
@@ -35,7 +59,7 @@
         "revision": "01baaff5fc127e01ab429c592a546b08c47d6731",
         "sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13a80d6f0f0daa923194e320b83eae894af0da3537910e1e66dafb63189d7e82"
     }
   }
