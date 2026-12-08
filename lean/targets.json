@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-120220-D3EB-LilloRosasPriorityLatticeSublatticeDismantling",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the priority lattice $\\Pi(n)$ sublattice dismantlable for every integer $n\\ge 1$?",
+          "title": "Lillo–Rosas question on sublattice dismantling of the priority lattice",
+          "value": "The question asks whether the lattice of increasing interval forests admits a recursive partition into singletons using only subsets closed under its meet and join. It asks whether the pattern observed in the first five positive sizes persists across the entire family."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，优先格 $\\Pi(n)$ 都能通过子格划分拆解到单点吗？",
+          "title": "Lillo–Rosas 关于优先格的子格拆解问题",
+          "value": "这个问题考察递增区间森林构成的格能否仅用对交与并封闭的子集递归划分到单点，即前五个正整数规模下观察到的性质是否适用于整个格族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Adrián Lillo",
+          "Mercedes Rosas"
+        ],
+        "locator": "arXiv:2603.28905v1, §6, item 4 (p. 25). Priority forests are defined in §2.1 and their lattice in §3.1.",
+        "path": "README.md",
+        "prior_credit": "Adrián Lillo and Mercedes Rosas posed the universal question and reported SageMath checks for n = 1 through 5. At the cited TrureTuring revision, the contributors proved that Π(6) contains a seventeen-element sublattice isomorphic to the incidence lattice of K₃,₃ that has no first split. Hereditary restriction gives the refutation of the universal assertion.",
+        "revision": "01baaff5fc127e01ab429c592a546b08c47d6731",
+        "sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a"
+      },
+      "state": "preparing",
+      "target_digest": "13a80d6f0f0daa923194e320b83eae894af0da3537910e1e66dafb63189d7e82"
+    }
+  }
 }
