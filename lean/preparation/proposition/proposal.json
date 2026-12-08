@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In each rooted component tree, the labels increase along paths away from the root, and the labels of the component form an interval of integers. The components are ordered by their roots.",
+      "id": "priority-forest",
+      "lean_fragment": "structure LilloRosasPriorityForest (n : ℕ) where\n  parent : Fin (n + 1) → Option (Fin (n + 1))\n  increasing : ∀ v p, parent v = some p → p < v\n  intervals : ∀ u v w : Fin (n + 1), u ≤ v → v ≤ w →\n    Relation.EqvGen (fun a b => parent b = some a) u w →\n    Relation.EqvGen (fun a b => parent b = some a) u v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Forests are ordered by edge inclusion.",
+      "id": "priority-lattice-order",
+      "lean_fragment": "instance (n : ℕ) : PartialOrder (LilloRosasPriorityForest n) :=\n  PartialOrder.lift LilloRosasPriorityForest.edges lilloRosasEdgesInjective\n\n/-- The priority lattice Π(n), ordered by edge inclusion with one extra greatest element. -/\nabbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A sublattice is a nonempty subset closed under binary meets and joins in the ambient lattice.",
+      "id": "ambient-extrema",
+      "lean_fragment": "def lilloRosasSublatticeClosed {α : Type*} [PartialOrder α] (s : Set α) : Prop :=\n  ∀ x ∈ s, ∀ y ∈ s,\n    (∃ m ∈ s, IsGLB {x, y} m) ∧ (∃ j ∈ s, IsLUB {x, y} j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A dismantling repeatedly partitions a current part into two disjoint nonempty sublattices whose union is that part, until every part is a singleton.",
+      "id": "recursive-subdivision",
+      "lean_fragment": "inductive LilloRosasDismantlable {α : Type*} [PartialOrder α] : Set α → Prop\n  | singleton (x : α) : LilloRosasDismantlable {x}\n  | split {s left right : Set α} (closed : lilloRosasSublatticeClosed s)\n      (cover : left ∪ right = s) (disjoint : Disjoint left right)\n      (leftNonempty : left.Nonempty) (rightNonempty : right.Nonempty)\n      (leftClosed : lilloRosasSublatticeClosed left)\n      (rightClosed : lilloRosasSublatticeClosed right)\n      (leftDismantlable : LilloRosasDismantlable left)\n      (rightDismantlable : LilloRosasDismantlable right) : LilloRosasDismantlable s",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the priority lattice $\\Pi(n)$ sublattice dismantlable for every integer $n\\ge 1$?",
+      "id": "all-positive-sizes",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n → LilloRosasDismantlable (Set.univ : Set (LilloRosasPi n))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-01baaff5fc127e01ab429c592a546b08c47d6731",
+  "reading": {
+    "en": {
+      "contribution": "The target assembles the source's increasing interval forests, edge-containment order and recursive subdivision into one proposition for every positive size.",
+      "credit": "Adrián Lillo and Mercedes Rosas posed the question in The Priority Lattice, arXiv:2603.28905v1, §6 item 4. The fixed TrureTuring result refutes it at n = 6 by restriction to a seventeen-element ambient sublattice.",
+      "motivation": "The authors report that the first five positive sizes admit repeated splits into sublattices and ask whether this persists for the entire priority-lattice family.",
+      "statement": "Is the priority lattice $\\Pi(n)$ sublattice dismantlable for every integer $n\\ge 1$?",
+      "title": "Lillo–Rosas question on sublattice dismantling of the priority lattice"
+    },
+    "zh": {
+      "contribution": "目标用递增区间森林、边集包含序和递归子格划分表述原文在所有正整数规模下的命题。",
+      "credit": "Adrián Lillo 与 Mercedes Rosas 在《The Priority Lattice》arXiv:2603.28905v1 第 6 节第 4 项提出该问题。固定 TrureTuring 声明在 n = 6 构造十七元素环境子格，并由拆解的遗传性得到否证。",
+      "motivation": "作者报告前五个正整数规模的优先格都可逐次划分成子格，进而询问整个格族是否都具有这一性质。",
+      "statement": "对每个整数 $n\\ge 1$，优先格 $\\Pi(n)$ 都能通过子格划分拆解到单点吗？",
+      "title": "Lillo–Rosas 关于优先格的子格拆解问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-120220-D3EB-LilloRosasPriorityLatticeSublatticeDismantling",
+  "review_scope": {
+    "boundary_cases": "Label 0 is a root, isolated vertices are allowed, Π(n) has a separate greatest element, and a singleton is terminal.",
+    "correspondence": {
+      "conclusion": "The whole Π(n) admits a finite binary subdivision tree ending in singleton parts for every n ≥ 1.",
+      "correspondence": "The English frozen manuscript and both registered languages agree with the five clauses of the exact Lean target.",
+      "definitions": "Section 2.1 supplies increasing, root-ordered interval components. Section 3.1 supplies edge inclusion and the added top. Section 6 item 4 supplies recursive sublattice subdivision.",
+      "hypotheses": "The positive parameter n ranges freely. Each split covers its parent with two nonempty disjoint subsets closed under ambient meet and join.",
+      "reviewer": "site-review-gsPrK_v7VsA6KogKxR-smyLDNk_qmpnq5QnBxnV9AQ8",
+      "scope": "The quantified affirmative proposition captures the entire item 4 question. Section 6 items 1–3 concern maximal chains, a flag quasisymmetric function and principal-interval counts.",
+      "source_statement": "Adrián Lillo and Mercedes Rosas, The Priority Lattice, arXiv:2603.28905v1, §6 item 4, p. 25."
+    },
+    "dependencies": "The frozen source and authoritative Target.lean were read at the fixed review commit. Exact Lean bytes elaborated independently using the registry's Lean and Mathlib pins.",
+    "domains": "Positive natural size, labels Fin (n + 1), priority forest parent maps, their WithTop extension and subsets in its ambient order.",
+    "nonvacuity": "At size one the two possible priority forests and the added top form a chain that dismantles into singletons.",
+    "preparer": "site-publication-01baaff5fc127e01ab429c592a546b08c47d6731",
+    "reviewer": "site-review-gsPrK_v7VsA6KogKxR-smyLDNk_qmpnq5QnBxnV9AQ8",
+    "source_sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a",
+    "target_digest": "13a80d6f0f0daa923194e320b83eae894af0da3537910e1e66dafb63189d7e82"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Adrián Lillo",
+      "Mercedes Rosas"
+    ],
+    "locator": "arXiv:2603.28905v1, §6, item 4 (p. 25). Priority forests are defined in §2.1 and their lattice in §3.1.",
+    "path": "README.md",
+    "prior_credit": "Adrián Lillo and Mercedes Rosas posed the universal question and reported SageMath checks for n = 1 through 5. At the cited TrureTuring revision, the contributors proved that Π(6) contains a seventeen-element sublattice isomorphic to the incidence lattice of K₃,₃ that has no first split. Hereditary restriction gives the refutation of the universal assertion.",
+    "revision": "01baaff5fc127e01ab429c592a546b08c47d6731",
+    "sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a"
+  },
+  "source_digest": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a",
+  "sources": {
+    "README.md": {
+      "sha256": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Order.Bounds.Basic\nimport Mathlib.Order.WithBot\n\n/-- A priority forest on the labels 0 through n, encoded by its parents.\nThe equivalence relation generated by the parent edges describes connected components. -/\nstructure LilloRosasPriorityForest (n : ℕ) where\n  parent : Fin (n + 1) → Option (Fin (n + 1))\n  increasing : ∀ v p, parent v = some p → p < v\n  intervals : ∀ u v w : Fin (n + 1), u ≤ v → v ≤ w →\n    Relation.EqvGen (fun a b => parent b = some a) u w →\n    Relation.EqvGen (fun a b => parent b = some a) u v\n\n/-- Each edge is written with the parent first and the child second. -/\ndef LilloRosasPriorityForest.edges {n : ℕ} (forest : LilloRosasPriorityForest n) :\n    Set (Fin (n + 1) × Fin (n + 1)) :=\n  {edge | forest.parent edge.2 = some edge.1}\n\nprivate theorem lilloRosasEdgesInjective {n : ℕ} :\n    Function.Injective (@LilloRosasPriorityForest.edges n) := by\n  intro first second sameEdges\n  have sameParent : first.parent = second.parent := by\n    funext vertex\n    cases firstParent : first.parent vertex with\n    | none =>\n      cases secondParent : second.parent vertex with\n      | none => rfl\n      | some p =>\n        have member : (p, vertex) ∈ second.edges := secondParent\n        rw [← sameEdges] at member\n        change first.parent vertex = some p at member\n        rw [firstParent] at member\n        cases member\n    | some p =>\n      have member : (p, vertex) ∈ first.edges := firstParent\n      rw [sameEdges] at member\n      exact (show second.parent vertex = some p from member).symm\n  cases first\n  cases second\n  cases sameParent\n  rfl\n\ninstance (n : ℕ) : PartialOrder (LilloRosasPriorityForest n) :=\n  PartialOrder.lift LilloRosasPriorityForest.edges lilloRosasEdgesInjective\n\n/-- The priority lattice Π(n), ordered by edge inclusion with one extra greatest element. -/\nabbrev LilloRosasPi (n : ℕ) := WithTop (LilloRosasPriorityForest n)\n\n/-- A subset is closed under binary meet and join in the ambient order. -/\ndef lilloRosasSublatticeClosed {α : Type*} [PartialOrder α] (s : Set α) : Prop :=\n  ∀ x ∈ s, ∀ y ∈ s,\n    (∃ m ∈ s, IsGLB {x, y} m) ∧ (∃ j ∈ s, IsLUB {x, y} j)\n\n/-- Repeatedly partition a sublattice into two disjoint nonempty sublattices\nuntil every part is a singleton. -/\ninductive LilloRosasDismantlable {α : Type*} [PartialOrder α] : Set α → Prop\n  | singleton (x : α) : LilloRosasDismantlable {x}\n  | split {s left right : Set α} (closed : lilloRosasSublatticeClosed s)\n      (cover : left ∪ right = s) (disjoint : Disjoint left right)\n      (leftNonempty : left.Nonempty) (rightNonempty : right.Nonempty)\n      (leftClosed : lilloRosasSublatticeClosed left)\n      (rightClosed : lilloRosasSublatticeClosed right)\n      (leftDismantlable : LilloRosasDismantlable left)\n      (rightDismantlable : LilloRosasDismantlable right) : LilloRosasDismantlable s\n\n/-- Lillo and Rosas, arXiv:2603.28905v1, §6, item 4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n → LilloRosasDismantlable (Set.univ : Set (LilloRosasPi n))\n",
+    "state": "preparing",
+    "target_digest": "13a80d6f0f0daa923194e320b83eae894af0da3537910e1e66dafb63189d7e82"
+  },
+  "target_id": "proposition"
+}

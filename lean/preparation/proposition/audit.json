@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Label 0 has no parent. Isolated vertices are singleton intervals.",
+      "clause": "priority-forest",
+      "conclusion": "Taking parents and recovering rooted components are inverse descriptions of the priority forests of §2.1.",
+      "definitions": "At most one parent per vertex and strict descent toward parents yield rooted trees. EqvGen of parent edges gives exactly their connected components. Each component root is its least label, so root order is determined by the disjoint intervals.",
+      "dependencies": "Fin, Option and Relation.EqvGen give the label set, parent data and connectivity.",
+      "hypotheses": "An edge points from a smaller parent to a larger child. Endpoints in the same component force every intermediate label into that component.",
+      "nonvacuity": "The everywhere-none parent map represents the empty-edge forest at every n.",
+      "quantifiers": "The parent map covers every label 0 through n. Increasingness covers each parent edge, and convexity covers every ordered triple of labels.",
+      "scope_and_credit": "Lillo and Rosas, arXiv:2603.28905v1, §2.1, pp. 3–4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The edge-free forest is least. The extra greatest point is distinct from every forest, including any spanning tree.",
+      "clause": "priority-lattice-order",
+      "conclusion": "PartialOrder.lift and WithTop give exactly the carrier and edge-containment order of Π(n).",
+      "definitions": "The edges field is determined by the parent map and determines it. WithTop adds one new greatest point.",
+      "dependencies": "Mathlib supplies PartialOrder.lift, set inclusion and WithTop.",
+      "hypotheses": "The forests are exactly the carriers of the preceding clause.",
+      "nonvacuity": "Each Π(n) contains the edge-free forest and the extra top.",
+      "quantifiers": "For each n, compare every pair of forests by inclusion of their ordered parent-child pairs.",
+      "scope_and_credit": "Lillo and Rosas, §3.1, pp. 4–6, define the poset and establish the lattice structure.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal elements have themselves as both extrema. Sublattices can omit either ambient bound.",
+      "clause": "ambient-extrema",
+      "conclusion": "Membership of both actual extrema is exactly the closure condition for a sublattice.",
+      "definitions": "IsGLB and IsLUB quantify over bounds in the ambient order. Uniqueness identifies them with its meet and join.",
+      "dependencies": "Mathlib supplies IsGLB and IsLUB. The paper's edge-containment order specifies the bounds they quantify over.",
+      "hypotheses": "Split children explicitly require nonemptiness. The root is univ and singleton leaves are nonempty.",
+      "nonvacuity": "Every singleton is a sublattice under these operations.",
+      "quantifiers": "For every pair of elements of the part, both ambient binary extrema belong to the part.",
+      "scope_and_credit": "Sublattices in §6 item 4 use the order of §3.1. For pairs involving the top, the meet is the other element and the join is top.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton is a terminal dismantling. Each child of a split is proper because its disjoint sibling is nonempty.",
+      "clause": "recursive-subdivision",
+      "conclusion": "The inductive constructors express precisely the finite recursion with singleton leaves.",
+      "definitions": "The union and disjointness requirements encode a subdivision. Closure and nonemptiness make both parts sublattices.",
+      "dependencies": "The frozen predicate uses set union, disjointness and ambient extremum closure. SageMath uses the same subdivision wording and a complement for its second part at 133eb21d995e6aa5b6de2cd8db798a442e5cc033, lattices.py line 4032.",
+      "hypotheses": "A part already has the inherited ambient operations. Computing them inside any such part gives the same extrema.",
+      "nonvacuity": "For n = 1, the empty forest, one-edge tree and added top form a three-element chain and successive singleton splits exist.",
+      "quantifiers": "Every internal vertex in a finite subdivision tree has two children, each with a dismantling.",
+      "scope_and_credit": "Lillo and Rosas define consecutive sublattice dismantlings in §6 item 4. The Sage implementation supports the disjoint interpretation of subdivision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The reported range begins at 1. The original question asks whether the same property continues at all positive sizes.",
+      "clause": "all-positive-sizes",
+      "conclusion": "The proposition is the universal affirmative assertion whose truth §6 item 4 asks about.",
+      "definitions": "Set.univ covers the entire priority lattice, including every forest and the added top.",
+      "dependencies": "The exact frozen file elaborates independently with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679.",
+      "hypotheses": "The sole size hypothesis is positivity. The authors' finite SageMath observations are historical context.",
+      "nonvacuity": "n = 1 gives an admissible instance and n = 6 gives the fixed upstream counterexample.",
+      "quantifiers": "All natural n with 1 ≤ n are quantified, equivalently every positive integer.",
+      "scope_and_credit": "Adrián Lillo and Mercedes Rosas asked the question in 2026. TrureTuring contributors later refuted the full universal statement at n = 6 in SublatticeDismantling.result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "62dea74e941b9b29dd9f9113685e2c5dd35a2aad4a88cbe84cb95694e8f307a5",
+  "repository": "lean4human/L4H-20261208-120220-D3EB-LilloRosasPriorityLatticeSublatticeDismantling",
+  "reviewer_operation": "site-review-gsPrK_v7VsA6KogKxR-smyLDNk_qmpnq5QnBxnV9AQ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen definitions recover the source's rooted increasing interval components, their determined component order and the extra-top edge-containment order. Subdivision is encoded by a disjoint union, consistent with the paper's wording and SageMath's interval/complement split. Binary extrema are taken in this order. The inductive predicate records exactly the nonempty recursive subdivisions to singleton leaves. The frozen bilingual statements retain the complete positive-size quantifier. The original finite checks are reported as such, and the fixed TrureTuring refutation is credited separately from the original question.",
+  "source_digest": "98618687c974e0df26fbb2c3c015d75973fede0755510d5360ffcc3262471e8a",
+  "target_id": "proposition"
+}
